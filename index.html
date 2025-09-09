@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Inspection App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Navigation -->
+        <nav class="nav">
+            <h1>Property Inspections</h1>
+            <button id="newInspectionBtn" class="btn btn-primary">+ New Inspection</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Inspections List View -->
+            <div id="inspectionsList" class="view active">
+                <h2>Your Inspections</h2>
+                <div id="inspectionsContainer" class="inspections-container">
+                    <p class="empty-state">No inspections yet. Create your first one!</p>
+                </div>
+            </div>
+
+            <!-- New Inspection Form -->
+            <div id="newInspection" class="view">
+                <div class="form-header">
+                    <button id="backToList" class="btn btn-secondary">← Back to List</button>
+                    <h2>New Inspection</h2>
+                </div>
+                
+                <form id="inspectionForm" class="form">
+                    <!-- Property Information -->
+                    <div class="form-section">
+                        <h3>Property Information</h3>
+                        <div class="form-group">
+                            <label for="address">Address *</label>
+                            <input type="text" id="address" required placeholder="Enter property address">
+                        </div>
+                        <div class="form-group">
+                            <label for="propertyType">Type *</label>
+                            <input type="text" id="propertyType" required placeholder="e.g., House, Apartment, Office">
+                        </div>
+                        <div class="form-group">
+                            <label for="propertySize">Size *</label>
+                            <input type="text" id="propertySize" required placeholder="e.g., 120 sqm, 1500 sqft">
+                        </div>
+                    </div>
+
+                    <!-- Inspection Checklist -->
+                    <div class="form-section">
+                        <h3>Inspection Checklist</h3>
+                        <div id="checklist" class="checklist">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="roof" data-item="roof">
+                                <label for="roof">Roof condition</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="plumbing" data-item="plumbing">
+                                <label for="plumbing">Plumbing system</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="electrical" data-item="electrical">
+                                <label for="electrical">Electrical system</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="foundation" data-item="foundation">
+                                <label for="foundation">Foundation/Structure</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="windows" data-item="windows">
+                                <label for="windows">Windows and doors</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="hvac" data-item="hvac">
+                                <label for="hvac">Heating/AC system</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Photo Upload -->
+                    <div class="form-section">
+                        <h3>Photos</h3>
+                        <input type="file" id="photoInput" multiple accept="image/*" style="display: none;">
+                        <button type="button" id="addPhotosBtn" class="btn btn-secondary">Add Photos</button>
+                        <div id="photoPreview" class="photo-preview"></div>
+                    </div>
+
+                    <!-- Notes -->
+                    <div class="form-section">
+                        <h3>Notes</h3>
+                        <textarea id="notes" placeholder="Enter any additional notes about the inspection..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Inspection</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Inspection Summary -->
+            <div id="inspectionSummary" class="view">
+                <div class="summary-header">
+                    <button id="backFromSummary" class="btn btn-secondary">← Back to List</button>
+                    <h2>Inspection Summary</h2>
+                </div>
+                <div id="summaryContent" class="summary-content"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
